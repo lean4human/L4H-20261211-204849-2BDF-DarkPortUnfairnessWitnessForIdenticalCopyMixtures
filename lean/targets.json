@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-204849-2BDF-DarkPortUnfairnessWitnessForIdenticalCopyMixtures",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every state of the indicated form satisfy the following inequality for every real \\(\\lambda\\in[-1,1]\\)?\n\n$$\n\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_-}\\right]\\,\n\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_--2}N_-(N_--1)\\right]\n\\;\\ge\\;\n\\left(\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_--1}N_-\\right]\\right)^2.\n$$\n\nFor the dark-port photon-number probabilities \\(p_n=\\operatorname{Tr}(\\Phi\\,\\mathbf{1}_{\\{n\\}}(N_-))\\), where \\(\\mathbf{1}_{\\{n\\}}(N_-)\\) is the projection onto dark-port photon number \\(n\\), the three traces in the order shown are\n$$\nA_0=\\sum_{n=0}^{\\infty}p_n\\lambda^n,\\qquad\nA_2=\\sum_{n=0}^{\\infty}(n+2)(n+1)p_{n+2}\\lambda^n,\\qquad\nA_1=\\sum_{n=0}^{\\infty}(n+1)p_{n+1}\\lambda^n.\n$$\nThese spectral sums use \\(0^0=1\\). In particular, at \\(\\lambda=0\\) the inequality is \\(2p_0p_2\\ge p_1^2\\).",
+          "title": "The unfairness witness conjecture for mixtures of identical quantum states",
+          "value": "The inequality tests whether the dark-port photon-number statistics of a balanced beam splitter obey the proposed constraint for mixtures in which both inputs share the same state in each component."
+        },
+        "zh": {
+          "statement": "对于任意具有所述形式的两模态和任意实数 \\(\\lambda\\in[-1,1]\\)，下列不等式是否总成立？\n\n$$\n\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_-}\\right]\\,\n\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_--2}N_-(N_--1)\\right]\n\\;\\ge\\;\n\\left(\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_--1}N_-\\right]\\right)^2.\n$$\n\n令 \\(p_n=\\operatorname{Tr}(\\Phi\\,\\mathbf{1}_{\\{n\\}}(N_-))\\) 为暗端口测得 \\(n\\) 个光子的概率，其中 \\(\\mathbf{1}_{\\{n\\}}(N_-)\\) 是暗端口光子数为 \\(n\\) 的谱投影。上式三个迹依次为\n$$\nA_0=\\sum_{n=0}^{\\infty}p_n\\lambda^n,\\qquad\nA_2=\\sum_{n=0}^{\\infty}(n+2)(n+1)p_{n+2}\\lambda^n,\\qquad\nA_1=\\sum_{n=0}^{\\infty}(n+1)p_{n+1}\\lambda^n.\n$$\n这些谱和式采用 \\(0^0=1\\)。特别地，\\(\\lambda=0\\) 时不等式为 \\(2p_0p_2\\ge p_1^2\\)。",
+          "title": "相同量子态双拷贝混合的分配不公平性见证猜想",
+          "value": "该不等式检验平衡分束器的暗端口光子数统计是否满足作者提出的约束，其中混合的每一分量都给两个输入端口送入相同的状态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anaelle Hertz",
+          "Noah Lupu-Gladstein",
+          "Khabat Heshami",
+          "Aaron Z. Goldberg"
+        ],
+        "locator": "Appendix B, PDF page twelve, Conjecture Nineteen and Equation B Four. Section Two defines the dark mode on PDF pages four and five. Equations Twenty-Three and Twenty-Four on page five identify the dark-port spectrum. Equation B Five on page thirteen gives the zero-parameter case.",
+        "path": "README.md",
+        "prior_credit": "The four authors posed this conjecture. The fixed Trureturing dossier derives a counterexample from the three-level state used by the team to refute the optical-loss purity conjecture.",
+        "revision": "959bb5350ca3d8d3c858cd3420fc664f273bc1b3",
+        "sha256": "2eea7fda07ae45021d4d366a2ffd6feddfecb5adca6c4a8350fa96e53567493e"
+      },
+      "state": "preparing",
+      "target_digest": "7c7313a5e54280db9656e1e3865158c07bddad9a9f177b717d0bb290051c0152"
+    }
+  }
 }
