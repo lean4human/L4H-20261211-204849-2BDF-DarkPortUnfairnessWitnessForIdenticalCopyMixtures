@@ -34,8 +34,8 @@
         "locator": "Appendix B, PDF page twelve, Conjecture Nineteen and Equation B Four. Section Two defines the dark mode on PDF pages four and five. Equations Twenty-Three and Twenty-Four on page five identify the dark-port spectrum. Equation B Five on page thirteen gives the zero-parameter case.",
         "path": "README.md",
         "prior_credit": "The four authors posed this conjecture. The fixed Trureturing dossier derives a counterexample from the three-level state used by the team to refute the optical-loss purity conjecture.",
-        "revision": "959bb5350ca3d8d3c858cd3420fc664f273bc1b3",
-        "sha256": "2eea7fda07ae45021d4d366a2ffd6feddfecb5adca6c4a8350fa96e53567493e"
+        "revision": "061dcf35ec15df3186a92bad68bc7356c3207d07",
+        "sha256": "627575c46c362619fca4b6e2da8a21e483d2b2ce2b81435fbc21a982e5e85d33"
       },
       "state": "preparing",
       "target_digest": "7c7313a5e54280db9656e1e3865158c07bddad9a9f177b717d0bb290051c0152"
