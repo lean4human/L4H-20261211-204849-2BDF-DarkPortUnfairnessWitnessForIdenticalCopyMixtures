@@ -24,6 +24,30 @@
           "value": "该不等式检验平衡分束器的暗端口光子数统计是否满足作者提出的约束，其中混合的每一分量都给两个输入端口送入相同的状态。"
         }
       },
+      "review": {
+        "boundary_cases": "参数零处得到式（B5）。正一处得到式（B6）的暗端口阶乘矩，负一处保留奇偶符号。端点按绝对收敛的有限谱期望解释。",
+        "correspondence": {
+          "conclusion": "零阶谱和乘二阶阶乘加权谱和大于或等于一阶加权谱和的平方，保留式（B4）的比较方向。",
+          "correspondence": "可分 Fock 空间上密度算子有可数纯态分解，张量积的取迹得到暗端口概率，乘以参数幂和阶乘权重并移位即得目标中的三组和式。",
+          "definitions": "原文第二节定义暗模、数算子及光子数谱。目标用平衡分束器的 Fock 基二项式振幅取亮端口边缘分布。",
+          "hypotheses": "同一归一单模态在两端独立展开，由任意非负归一权重混合。实参数在闭区间内，三个 HasSum 实现有限实谱期望。",
+          "reviewer": "site-review-8ZOVa0NnIOY1XD9HxV-8WgFPaATz6hQPKcAWLkn31Ow",
+          "scope": "覆盖附录 B 猜想十九的全量词范围。原论文保留猜想分类，固定 Trureturing 档案第 42 至 49 行及第 105 行给出覆盖全称目标的书面反例。",
+          "source_statement": "Conjecture 19 (Unfairness witness ). For any state of the form \\(\\Phi=\\sum_iP_i\\rho_i\\otimes\\rho_i\\), where \\(\\rho_i\\succeq 0\\) (this denotes a positive semidefinite operator), \\(P_i\\ge 0\\), \\(\\sum_iP_i=1\\) and any \\(\\lambda\\in[-1,1]\\) \\(\\operatorname{Tr}[\\Phi\\lambda^{N_-}]\\operatorname{Tr}[\\Phi\\lambda^{N_--2}N_-(N_--1)]\\ge\\operatorname{Tr}[\\Phi\\lambda^{N_--1}N_-]^2\\). arXiv:2501.02047v1 附录 B，PDF 第十二页式（B4）。"
+        },
+        "dependencies": "原论文第二节及附录 B、可分 Fock 空间正迹类算子谱分解、平衡分束器基变换、Parseval 恒等式与非负求和。",
+        "domains": "单模态取完整的玻色 Fock 空间，有限与可数混合均允许，实参数遍历闭区间 [-1,1]。",
+        "evidence": {
+          "audit_sha256": "bf1e4e78deed30bbf44ba16119d9db88ac2377c9d9b9ceba829ac5378ee1604f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22962f650d13f3895c1ff47d98a3046f718ae072473da88cdaf68e0148daab52"
+        },
+        "nonvacuity": "双真空在整个闭区间满足全部假设并达到等号。归一三能级混合在 λ=-24/25 提供严格反例。",
+        "preparer": "site-publication-061dcf35ec15df3186a92bad68bc7356c3207d07",
+        "reviewer": "site-review-8ZOVa0NnIOY1XD9HxV-8WgFPaATz6hQPKcAWLkn31Ow",
+        "source_sha256": "627575c46c362619fca4b6e2da8a21e483d2b2ce2b81435fbc21a982e5e85d33",
+        "target_digest": "7c7313a5e54280db9656e1e3865158c07bddad9a9f177b717d0bb290051c0152"
+      },
       "source": {
         "authors": [
           "Anaelle Hertz",
@@ -37,7 +61,7 @@
         "revision": "061dcf35ec15df3186a92bad68bc7356c3207d07",
         "sha256": "627575c46c362619fca4b6e2da8a21e483d2b2ce2b81435fbc21a982e5e85d33"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7c7313a5e54280db9656e1e3865158c07bddad9a9f177b717d0bb290051c0152"
     }
   }
