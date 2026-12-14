@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "纯态和有限族允许零填充。零权重的内层坐标仍可选归一的真空向量。",
+      "clause": "identical-copy-mixtures",
+      "conclusion": "每个外层分量使用同一个密度算子。它在两个输入槽独立展开，给出张量积中的全部 a、b 项。",
+      "definitions": "复数序列是 Fock 基坐标，范数平方和为一表示单位向量。单模密度算子由内层秩一投影加权和给出。",
+      "dependencies": "可分 Fock 空间上的正迹类算子有至多可数的谱分解，覆盖题面允许的任意单模密度算子。",
+      "hypotheses": "两层权重分别非负且和为一。秩一投影的内层加权和在迹范数下收敛，密度算子为正且迹为一。",
+      "nonvacuity": "外层与内层各取一个权重为一的真空分量，可满足全部归一化假设。",
+      "quantifiers": "外层 i 遍历任意可数混合分量，内层 a 遍历各单模态的可数纯态分解。有限族可以用零权重补足。",
+      "scope_and_credit": "范围来自附录 B 猜想十九。若原句的正算子未预归一化，可把每个非零算子的迹平方吸收到该分量的权重中。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "亮或暗端口光子数为零时，相应求和只取零次项。两个端口均为真空时振幅为两个输入的真空系数之积。",
+      "clause": "balanced-dark-mode",
+      "conclusion": "按两个亮暗模产生算子的二项式展开，反号由暗模在第二输入的次数给出，输入和输出基的阶乘归一化给出题中振幅。",
+      "definitions": "亮暗模分别为两个输入之和与之差除以根号二。暗端口数算子是暗模产生算子和湮灭算子的乘积。",
+      "dependencies": "平衡变换保持玻色对易关系及 Fock 基的完备性。基变换系数为实数，投影到该基给出目标中的复数振幅。",
+      "hypotheses": "双模平衡变换保持总光子数。求和范围保证 r+s 不超过 light+dark，且归一化分母严格为正。",
+      "nonvacuity": "双真空的零光子振幅等于一。单光子和真空作为乘积输入时，两个可能的输出端口各有一半概率。",
+      "quantifiers": "输入可以是任意复 Fock 坐标的单位向量，每对非负整数 light、dark 标记一个亮暗基态。",
+      "scope_and_credit": "原论文第二节在 PDF 第四页末定义暗模，并在第五页定义其数算子。冻结振幅是同一变换的全 Fock 空间坐标形式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "暗端口零光子事件允许任意亮端口光子数。双真空的事件概率集中在暗端口零光子。",
+      "clause": "dark-port-probability",
+      "conclusion": "冻结 probability 与题面的 p_n 相同，且遍历暗端口光子数所得到的概率分布归一化。",
+      "definitions": "模平方是亮暗端口的联合概率。对亮端口求和即取暗端口光子数的边缘概率，等于对应谱投影的迹。",
+      "dependencies": "Parseval 恒等式给出每个乘积输入的概率总和。非负级数的 Tonelli 定理允许逐层求和并取偏迹。",
+      "hypotheses": "联合概率各项非负，单位输入经正交归一基变换后平方范数仍为一，混合权重也都非负且归一。",
+      "nonvacuity": "归一三能级输入产生零至四光子的有限支持暗端口分布，可直接以二项式计算每个概率。",
+      "quantifiers": "固定每个暗光子数，对所有亮光子数、外层混合分量以及两个独立内层分量作求和。",
+      "scope_and_credit": "原文第五页式（23）、（24）给出单项双拷贝的谱表述，谱投影期望对密度算子线性，因而涵盖凸混合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "端点的二阶阶乘矩有限即保证三个谱和绝对收敛。正一处零阶和为一，负一处该和是光子数奇偶期望。",
+      "clause": "full-parameter-interval",
+      "conclusion": "区间内部任意输入的三个谱和均存在，两个端点在有限谱期望存在时仍适用同一比较。",
+      "definitions": "三组级数按零阶、一阶和二阶阶乘加权谱定义，重索引后使用非负整数次幂。",
+      "dependencies": "当 |λ|<1 时，固定阶多项式权重乘以 |λ|^n 有界，由概率归一性得到绝对收敛。",
+      "hypotheses": "实数 HasSum 使用有限子集的无条件求和，对应绝对收敛的谱和及有限实数迹。",
+      "nonvacuity": "有限 Fock 支持输入在两个端点的谱和都存在。例如双真空在闭区间每一点均满足前提。",
+      "quantifiers": "实参数遍历整个闭区间 [-1,1]，三个 HasSum 指定实数谱和，收敛时其数值唯一。",
+      "scope_and_credit": "原文式（B4）明确给出闭区间，式（B6）在正一处使用无界阶乘矩。有限谱期望给出原式的实数比较。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在零参数处使用零次幂约定。非零参数保留整数幂和 λ 的符号，包括端点负一处的交错项。",
+      "clause": "inequality-b4",
+      "conclusion": "冻结目标 firstSum ^ 2 ≤ zerothSum * secondSum 对应式（B4）。一个允许的反例足以回答完整全称提问。",
+      "definitions": "zerothSum、firstSum、secondSum 分别为 A₀、A₁、A₂。移位谱和保留一阶与二阶阶乘因子。",
+      "dependencies": "按暗光子数谱投影重索引。零光子在一阶项的系数为零，零和一光子在二阶项的系数为零。",
+      "hypotheses": "谱项来自同一暗模分布和同一 λ，三个 HasSum 保证各迹对应相应且唯一的有限实数期望。",
+      "nonvacuity": "单项混合取 diag(1/100,3/4,6/25) 的双拷贝，令 λ=-24/25，精确复算 A₀A₂-A₁²=-228316052321673/48828125000000000。",
+      "quantifiers": "对每个符合混合结构、且三个谱和存在的输入与参数，检验原论文给出的同一个迹不等式。",
+      "scope_and_credit": "式（B4）归于原论文四位作者。Trureturing 固定档案第 42 至 49 行和第 105 行给出覆盖该全称命题的书面反例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使总体光子数矩发散，零参数处的三个和式也有有限值，结论只涉及零、一、二光子的概率。",
+      "clause": "zero-parameter-b5",
+      "conclusion": "冻结目标在零处化为 2p₀p₂≥p₁²，与原论文式（B5）的暗端口约化态对角元表述等价。",
+      "definitions": "实数的自然数次幂在指数零时取一。只保留重索引后的首项，得到 A₀=p₀、A₁=p₁、A₂=2p₂。",
+      "dependencies": "此化简使用自然数幂定义、谱和的重索引及 HasSum 的唯一性。约化态的 Fock 对角元给出对应概率。",
+      "hypotheses": "零属于参数闭区间，且它使三个移位和式都只有首项可能非零，因此自动满足 HasSum 前提。",
+      "nonvacuity": "双真空给出 p₀=1、p₁=p₂=0 并达到等号，提供实际满足全部前提的状态。",
+      "quantifiers": "令全称参数恰为零，仍对原猜想所覆盖的每个相同双拷贝混合读取这一特例。",
+      "scope_and_credit": "作者在附录 B 的 PDF 第十三页用式（B5）写出参数为零的情形，本条检验整个式（B4）在该点的表述。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22962f650d13f3895c1ff47d98a3046f718ae072473da88cdaf68e0148daab52",
+  "repository": "lean4human/L4H-20261211-204849-2BDF-DarkPortUnfairnessWitnessForIdenticalCopyMixtures",
+  "reviewer_operation": "site-review-8ZOVa0NnIOY1XD9HxV-8WgFPaATz6hQPKcAWLkn31Ow",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定来源为 Hertz、Lupu-Gladstein、Heshami 和 Goldberg 的 arXiv:2501.02047v1，PDF SHA-256 为 441249fa2084c767d84a56869656883a5d3071558fe1cca596a1814e72c70a7d。附录 B 第十二页的式（B4）明确量化任意相同双拷贝态的凸混合及整个闭区间。第二节的式（23）、（24）定位暗端口光子数谱，第十三页式（B5）、（B6）分别核对零点和正一。冻结目标的可数纯态系综覆盖任意单模密度算子，谱和保留原式的阶乘因子与方向。原文没有约定比较发散的迹，按有限实数谱期望解释端点，区间内部自动绝对收敛。证明或否证冻结目标均能回答原全称提问。当前中文题名与同版管理员记录相符，两种语言各 18 处公式与 KaTeX 0.19.1 的相应验收记录一致。原文引文标为 original-conjecture，固定档案中的书面反例标为 prior-solution，原版分类保留 conjecture，登记保留 open-question。",
+  "source_digest": "627575c46c362619fca4b6e2da8a21e483d2b2ce2b81435fbc21a982e5e85d33",
+  "target_id": "proposition"
+}

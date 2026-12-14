@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(\\rho_i\\) be arbitrary single-mode density operators on the full bosonic Fock space. Each \\(\\rho_i\\) is positive semidefinite, trace class and has trace one. Take any finite or countable family of weights \\(P_i\\ge0\\) with \\(\\sum_iP_i=1\\), and form the two-mode density operator \\(\\Phi=\\sum_iP_i\\,\\rho_i\\otimes\\rho_i\\).",
+      "id": "identical-copy-mixtures",
+      "lean_fragment": "  ∀ (mixtureWeights : ℕ → ℝ) (stateWeights : ℕ → ℕ → ℝ)\n      (stateVectors : ℕ → ℕ → ℕ → ℂ),\n    (∀ i, 0 ≤ mixtureWeights i) → HasSum mixtureWeights (1 : ℝ) →\n    (∀ i a, 0 ≤ stateWeights i a) → (∀ i, HasSum (stateWeights i) (1 : ℝ)) →\n    (∀ i a, HasSum (fun k : ℕ => ‖stateVectors i a k‖ ^ 2) (1 : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If \\(a_1,a_2\\) are the input annihilation operators, the balanced beam splitter defines the dark mode \\(a_-=(a_1-a_2)/\\sqrt{2}\\) with number operator \\(N_-=a_-^\\dagger a_-\\).",
+      "id": "balanced-dark-mode",
+      "lean_fragment": "  let amplitude (u v : ℕ → ℂ) (light dark : ℕ) : ℂ :=\n    let normalization :=\n      Real.sqrt ((2 : ℝ) ^ (light + dark) *\n        (Nat.factorial light : ℝ) * (Nat.factorial dark : ℝ))\n    (Finset.sum (Finset.range (light + 1)) (fun r =>\n      Finset.sum (Finset.range (dark + 1)) (fun s =>\n        let firstMode := r + s\n        let secondMode := light + dark - firstMode\n        let coefficient : ℝ :=\n          (-1 : ℝ) ^ (dark - s) * (Nat.choose light r : ℝ) *\n            (Nat.choose dark s : ℝ) *\n            Real.sqrt ((Nat.factorial firstMode : ℝ) * (Nat.factorial secondMode : ℝ))\n        Complex.ofReal coefficient * u firstMode * v secondMode))) / Complex.ofReal normalization",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the dark-port photon-number probabilities \\(p_n=\\operatorname{Tr}(\\Phi\\,\\mathbf{1}_{\\{n\\}}(N_-))\\), where \\(\\mathbf{1}_{\\{n\\}}(N_-)\\) is the projection onto dark-port photon number \\(n\\), the three traces in the order shown are",
+      "id": "dark-port-probability",
+      "lean_fragment": "    let probability (dark : ℕ) : ℝ :=\n      tsum (fun light : ℕ =>\n        tsum (fun i : ℕ => mixtureWeights i *\n          tsum (fun a : ℕ => stateWeights i a *\n            tsum (fun b : ℕ => stateWeights i b *\n              ‖amplitude (stateVectors i a) (stateVectors i b) light dark‖ ^ 2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the inequality wherever its three traces are finite real spectral expectations. They exist for every such state when \\(|\\lambda|<1\\). At either endpoint the same inequality applies whenever the three spectral sums are absolutely convergent.",
+      "id": "full-parameter-interval",
+      "lean_fragment": "    ∀ (parameter : ℝ), parameter ∈ Set.Icc (-1 : ℝ) 1 →\n      ∀ (zerothSum firstSum secondSum : ℝ),\n        HasSum (fun n : ℕ => probability n * parameter ^ n) zerothSum →\n        HasSum (fun n : ℕ => probability (n + 1) * ((n : ℝ) + 1) * parameter ^ n) firstSum →\n        HasSum (fun n : ℕ => probability (n + 2) * ((n : ℝ) + 2) *\n          ((n : ℝ) + 1) * parameter ^ n) secondSum →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_-}\\right]\\,\n\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_--2}N_-(N_--1)\\right]\n\\;\\ge\\;\n\\left(\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_--1}N_-\\right]\\right)^2.\n$$\n\nFor the dark-port photon-number probabilities \\(p_n=\\operatorname{Tr}(\\Phi\\,\\mathbf{1}_{\\{n\\}}(N_-))\\), where \\(\\mathbf{1}_{\\{n\\}}(N_-)\\) is the projection onto dark-port photon number \\(n\\), the three traces in the order shown are\n$$\nA_0=\\sum_{n=0}^{\\infty}p_n\\lambda^n,\\qquad\nA_2=\\sum_{n=0}^{\\infty}(n+2)(n+1)p_{n+2}\\lambda^n,\\qquad\nA_1=\\sum_{n=0}^{\\infty}(n+1)p_{n+1}\\lambda^n.\n$$",
+      "id": "inequality-b4",
+      "lean_fragment": "    ∀ (parameter : ℝ), parameter ∈ Set.Icc (-1 : ℝ) 1 →\n      ∀ (zerothSum firstSum secondSum : ℝ),\n        HasSum (fun n : ℕ => probability n * parameter ^ n) zerothSum →\n        HasSum (fun n : ℕ => probability (n + 1) * ((n : ℝ) + 1) * parameter ^ n) firstSum →\n        HasSum (fun n : ℕ => probability (n + 2) * ((n : ℝ) + 2) *\n          ((n : ℝ) + 1) * parameter ^ n) secondSum →\n        firstSum ^ 2 ≤ zerothSum * secondSum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These spectral sums use \\(0^0=1\\). In particular, at \\(\\lambda=0\\) the inequality is \\(2p_0p_2\\ge p_1^2\\).",
+      "id": "zero-parameter-b5",
+      "lean_fragment": "        HasSum (fun n : ℕ => probability n * parameter ^ n) zerothSum →\n        HasSum (fun n : ℕ => probability (n + 1) * ((n : ℝ) + 1) * parameter ^ n) firstSum →\n        HasSum (fun n : ℕ => probability (n + 2) * ((n : ℝ) + 2) *\n          ((n : ℝ) + 1) * parameter ^ n) secondSum →\n        firstSum ^ 2 ≤ zerothSum * secondSum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-061dcf35ec15df3186a92bad68bc7356c3207d07",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the conjecture using Fock-basis amplitudes, countable mixtures of identical copies and three real spectral sums on the full parameter interval.",
+      "credit": "Anaelle Hertz, Noah Lupu-Gladstein, Khabat Heshami and Aaron Z. Goldberg posed Conjecture 19. The pinned Trureturing dossier derives its refutation using the three-level state from the separate optical-loss purity problem.",
+      "motivation": "The conjecture asks whether photon counts in the dark port of a balanced beam splitter can rule out mixtures whose components send identical quantum states into the two inputs.",
+      "statement": "Does every state of the indicated form satisfy the following inequality for every real \\(\\lambda\\in[-1,1]\\)?\n\n$$\n\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_-}\\right]\\,\n\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_--2}N_-(N_--1)\\right]\n\\;\\ge\\;\n\\left(\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_--1}N_-\\right]\\right)^2.\n$$\n\nFor the dark-port photon-number probabilities \\(p_n=\\operatorname{Tr}(\\Phi\\,\\mathbf{1}_{\\{n\\}}(N_-))\\), where \\(\\mathbf{1}_{\\{n\\}}(N_-)\\) is the projection onto dark-port photon number \\(n\\), the three traces in the order shown are\n$$\nA_0=\\sum_{n=0}^{\\infty}p_n\\lambda^n,\\qquad\nA_2=\\sum_{n=0}^{\\infty}(n+2)(n+1)p_{n+2}\\lambda^n,\\qquad\nA_1=\\sum_{n=0}^{\\infty}(n+1)p_{n+1}\\lambda^n.\n$$\nThese spectral sums use \\(0^0=1\\). In particular, at \\(\\lambda=0\\) the inequality is \\(2p_0p_2\\ge p_1^2\\).",
+      "title": "The unfairness witness conjecture for mixtures of identical quantum states"
+    },
+    "zh": {
+      "contribution": "Lean 目标以亮暗模 Fock 振幅、可数双拷贝混合及完整参数区间上的三个实数谱和表述原猜想。",
+      "credit": "猜想十九由 Anaelle Hertz、Noah Lupu-Gladstein、Khabat Heshami 和 Aaron Z. Goldberg 提出。Trureturing 固定档案使用光学损耗纯度题的三能级态推出其反例。",
+      "motivation": "作者询问平衡分束器暗端口的光子数统计能否排除一种凸混合，其中每个分量都向两端输入同一个量子态。",
+      "statement": "对于任意具有所述形式的两模态和任意实数 \\(\\lambda\\in[-1,1]\\)，下列不等式是否总成立？\n\n$$\n\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_-}\\right]\\,\n\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_--2}N_-(N_--1)\\right]\n\\;\\ge\\;\n\\left(\\operatorname{Tr}\\!\\left[\\Phi\\lambda^{N_--1}N_-\\right]\\right)^2.\n$$\n\n令 \\(p_n=\\operatorname{Tr}(\\Phi\\,\\mathbf{1}_{\\{n\\}}(N_-))\\) 为暗端口测得 \\(n\\) 个光子的概率，其中 \\(\\mathbf{1}_{\\{n\\}}(N_-)\\) 是暗端口光子数为 \\(n\\) 的谱投影。上式三个迹依次为\n$$\nA_0=\\sum_{n=0}^{\\infty}p_n\\lambda^n,\\qquad\nA_2=\\sum_{n=0}^{\\infty}(n+2)(n+1)p_{n+2}\\lambda^n,\\qquad\nA_1=\\sum_{n=0}^{\\infty}(n+1)p_{n+1}\\lambda^n.\n$$\n这些谱和式采用 \\(0^0=1\\)。特别地，\\(\\lambda=0\\) 时不等式为 \\(2p_0p_2\\ge p_1^2\\)。",
+      "title": "相同量子态双拷贝混合的分配不公平性见证猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204849-2BDF-DarkPortUnfairnessWitnessForIdenticalCopyMixtures",
+  "review_scope": {
+    "boundary_cases": "参数零处得到式（B5）。正一处得到式（B6）的暗端口阶乘矩，负一处保留奇偶符号。端点按绝对收敛的有限谱期望解释。",
+    "correspondence": {
+      "conclusion": "零阶谱和乘二阶阶乘加权谱和大于或等于一阶加权谱和的平方，保留式（B4）的比较方向。",
+      "correspondence": "可分 Fock 空间上密度算子有可数纯态分解，张量积的取迹得到暗端口概率，乘以参数幂和阶乘权重并移位即得目标中的三组和式。",
+      "definitions": "原文第二节定义暗模、数算子及光子数谱。目标用平衡分束器的 Fock 基二项式振幅取亮端口边缘分布。",
+      "hypotheses": "同一归一单模态在两端独立展开，由任意非负归一权重混合。实参数在闭区间内，三个 HasSum 实现有限实谱期望。",
+      "reviewer": "site-review-8ZOVa0NnIOY1XD9HxV-8WgFPaATz6hQPKcAWLkn31Ow",
+      "scope": "覆盖附录 B 猜想十九的全量词范围。原论文保留猜想分类，固定 Trureturing 档案第 42 至 49 行及第 105 行给出覆盖全称目标的书面反例。",
+      "source_statement": "Conjecture 19 (Unfairness witness ). For any state of the form \\(\\Phi=\\sum_iP_i\\rho_i\\otimes\\rho_i\\), where \\(\\rho_i\\succeq 0\\) (this denotes a positive semidefinite operator), \\(P_i\\ge 0\\), \\(\\sum_iP_i=1\\) and any \\(\\lambda\\in[-1,1]\\) \\(\\operatorname{Tr}[\\Phi\\lambda^{N_-}]\\operatorname{Tr}[\\Phi\\lambda^{N_--2}N_-(N_--1)]\\ge\\operatorname{Tr}[\\Phi\\lambda^{N_--1}N_-]^2\\). arXiv:2501.02047v1 附录 B，PDF 第十二页式（B4）。"
+    },
+    "dependencies": "原论文第二节及附录 B、可分 Fock 空间正迹类算子谱分解、平衡分束器基变换、Parseval 恒等式与非负求和。",
+    "domains": "单模态取完整的玻色 Fock 空间，有限与可数混合均允许，实参数遍历闭区间 [-1,1]。",
+    "nonvacuity": "双真空在整个闭区间满足全部假设并达到等号。归一三能级混合在 λ=-24/25 提供严格反例。",
+    "preparer": "site-publication-061dcf35ec15df3186a92bad68bc7356c3207d07",
+    "reviewer": "site-review-8ZOVa0NnIOY1XD9HxV-8WgFPaATz6hQPKcAWLkn31Ow",
+    "source_sha256": "627575c46c362619fca4b6e2da8a21e483d2b2ce2b81435fbc21a982e5e85d33",
+    "target_digest": "7c7313a5e54280db9656e1e3865158c07bddad9a9f177b717d0bb290051c0152"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anaelle Hertz",
+      "Noah Lupu-Gladstein",
+      "Khabat Heshami",
+      "Aaron Z. Goldberg"
+    ],
+    "locator": "Appendix B, PDF page twelve, Conjecture Nineteen and Equation B Four. Section Two defines the dark mode on PDF pages four and five. Equations Twenty-Three and Twenty-Four on page five identify the dark-port spectrum. Equation B Five on page thirteen gives the zero-parameter case.",
+    "path": "README.md",
+    "prior_credit": "The four authors posed this conjecture. The fixed Trureturing dossier derives a counterexample from the three-level state used by the team to refute the optical-loss purity conjecture.",
+    "revision": "061dcf35ec15df3186a92bad68bc7356c3207d07",
+    "sha256": "627575c46c362619fca4b6e2da8a21e483d2b2ce2b81435fbc21a982e5e85d33"
+  },
+  "source_digest": "627575c46c362619fca4b6e2da8a21e483d2b2ce2b81435fbc21a982e5e85d33",
+  "sources": {
+    "README.md": {
+      "sha256": "627575c46c362619fca4b6e2da8a21e483d2b2ce2b81435fbc21a982e5e85d33"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let amplitude (u v : ℕ → ℂ) (light dark : ℕ) : ℂ :=\n    let normalization :=\n      Real.sqrt ((2 : ℝ) ^ (light + dark) *\n        (Nat.factorial light : ℝ) * (Nat.factorial dark : ℝ))\n    (Finset.sum (Finset.range (light + 1)) (fun r =>\n      Finset.sum (Finset.range (dark + 1)) (fun s =>\n        let firstMode := r + s\n        let secondMode := light + dark - firstMode\n        let coefficient : ℝ :=\n          (-1 : ℝ) ^ (dark - s) * (Nat.choose light r : ℝ) *\n            (Nat.choose dark s : ℝ) *\n            Real.sqrt ((Nat.factorial firstMode : ℝ) * (Nat.factorial secondMode : ℝ))\n        Complex.ofReal coefficient * u firstMode * v secondMode))) / Complex.ofReal normalization\n  ∀ (mixtureWeights : ℕ → ℝ) (stateWeights : ℕ → ℕ → ℝ)\n      (stateVectors : ℕ → ℕ → ℕ → ℂ),\n    (∀ i, 0 ≤ mixtureWeights i) → HasSum mixtureWeights (1 : ℝ) →\n    (∀ i a, 0 ≤ stateWeights i a) → (∀ i, HasSum (stateWeights i) (1 : ℝ)) →\n    (∀ i a, HasSum (fun k : ℕ => ‖stateVectors i a k‖ ^ 2) (1 : ℝ)) →\n    let probability (dark : ℕ) : ℝ :=\n      tsum (fun light : ℕ =>\n        tsum (fun i : ℕ => mixtureWeights i *\n          tsum (fun a : ℕ => stateWeights i a *\n            tsum (fun b : ℕ => stateWeights i b *\n              ‖amplitude (stateVectors i a) (stateVectors i b) light dark‖ ^ 2))))\n    ∀ (parameter : ℝ), parameter ∈ Set.Icc (-1 : ℝ) 1 →\n      ∀ (zerothSum firstSum secondSum : ℝ),\n        HasSum (fun n : ℕ => probability n * parameter ^ n) zerothSum →\n        HasSum (fun n : ℕ => probability (n + 1) * ((n : ℝ) + 1) * parameter ^ n) firstSum →\n        HasSum (fun n : ℕ => probability (n + 2) * ((n : ℝ) + 2) *\n          ((n : ℝ) + 1) * parameter ^ n) secondSum →\n        firstSum ^ 2 ≤ zerothSum * secondSum\n",
+    "state": "preparing",
+    "target_digest": "7c7313a5e54280db9656e1e3865158c07bddad9a9f177b717d0bb290051c0152"
+  },
+  "target_id": "proposition"
+}
